@@ -542434,7 +542434,7 @@
   "morphs_s_1_token[check]": {
     "templateKey": "morphs_s_1_token[check]",
     "effectKey": "",
-    "onEventPriority": "DEFAULT",
+    "onEventPriority": "TITI_DOZE_PRIORITY",
     "eventToActions": {
       "ON_OWNER_KILLED": [
         {
@@ -542524,25 +542524,15 @@
       ],
       "ON_TAKE_DAMAGE": [
         {
-          "$type": "Torappu.Battle.Action.Nodes+CompareModifierValueWithTargetType, Assembly-CSharp",
-          "_modifierTarget": "BUFF_OWNER",
-          "_condType": "GE",
-          "_targetType": "HP",
-          "_ignoreEs": false,
-          "_useMaxRatio": false,
-          "_ratio": 1.0
-        },
-        {
-          "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+          "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
           "_targetType": "BUFF_OWNER",
-          "_buffKeys": [
-            "morphs_t_1[upgrade]"
-          ],
-          "isAND": true,
-          "_loadFromBlackboard": false,
-          "_checkBuffSource": false,
-          "_buffSourceType": "BUFF_SOURCE",
-          "_checkSourceHost": false
+          "_anotherBuff": true,
+          "_buffKey": "morphs_ghost_t_1[guard]",
+          "_blackboardKey": "layer_lost",
+          "_blackboardKeyFromBb": "",
+          "_valueToCompare": 1,
+          "_anotherKeyToCompare": "",
+          "_condType": "GE"
         },
         {
           "$type": "Torappu.Battle.Action.Nodes+CreateBuff, Assembly-CSharp",
@@ -542771,6 +542761,16 @@
     "eventToActions": {
       "ON_TAKE_DAMAGE": [
         {
+          "$type": "Torappu.Battle.Action.Nodes+AssignValueToBB, Assembly-CSharp",
+          "_blackboardKey": "layer_lost",
+          "_blackboardSource": "CURRENT",
+          "_keySource": "CONSTANT",
+          "_keyTargetType": "TARGET",
+          "_value": 0.0,
+          "_copyFromKey": "",
+          "_assignString": false
+        },
+        {
           "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
           "_targetType": "BUFF_OWNER",
           "_buffKeys": [
@@ -542794,6 +542794,16 @@
         {
           "$type": "Torappu.Battle.Action.Nodes+CancelModifier, Assembly-CSharp",
           "_reason": "NONE"
+        },
+        {
+          "$type": "Torappu.Battle.Action.Nodes+AssignValueToBB, Assembly-CSharp",
+          "_blackboardKey": "layer_lost",
+          "_blackboardSource": "CURRENT",
+          "_keySource": "CONSTANT",
+          "_keyTargetType": "TARGET",
+          "_value": 1.0,
+          "_copyFromKey": "",
+          "_assignString": false
         },
         {
           "$type": "Torappu.Battle.Action.Nodes+FinishBuffsById, Assembly-CSharp",
@@ -543165,7 +543175,7 @@
   "morphs_t_1[token_dead]": {
     "templateKey": "morphs_t_1[token_dead]",
     "effectKey": "",
-    "onEventPriority": "DEFAULT",
+    "onEventPriority": "TITI_DOZE_PRIORITY",
     "eventToActions": {
       "ON_OWNER_KILLED": [
         {
@@ -543462,25 +543472,15 @@
       ],
       "ON_TAKE_DAMAGE": [
         {
-          "$type": "Torappu.Battle.Action.Nodes+CompareModifierValueWithTargetType, Assembly-CSharp",
-          "_modifierTarget": "BUFF_OWNER",
-          "_condType": "GE",
-          "_targetType": "HP",
-          "_ignoreEs": false,
-          "_useMaxRatio": false,
-          "_ratio": 1.0
-        },
-        {
-          "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+          "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
           "_targetType": "BUFF_OWNER",
-          "_buffKeys": [
-            "morphs_t_1[upgrade]"
-          ],
-          "isAND": true,
-          "_loadFromBlackboard": false,
-          "_checkBuffSource": false,
-          "_buffSourceType": "BUFF_SOURCE",
-          "_checkSourceHost": false
+          "_anotherBuff": true,
+          "_buffKey": "morphs_ghost_t_1[guard]",
+          "_blackboardKey": "layer_lost",
+          "_blackboardKeyFromBb": "",
+          "_valueToCompare": 1,
+          "_anotherKeyToCompare": "",
+          "_condType": "GE"
         },
         {
           "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
@@ -543920,7 +543920,7 @@
   "morphs_t_2": {
     "templateKey": "morphs_t_2",
     "effectKey": "",
-    "onEventPriority": "DEFAULT",
+    "onEventPriority": "TITI_DOZE_PRIORITY",
     "eventToActions": {
       "ON_OWNER_KILLED": [
         {
@@ -543992,25 +543992,15 @@
       ],
       "ON_TAKE_DAMAGE": [
         {
-          "$type": "Torappu.Battle.Action.Nodes+CompareModifierValueWithTargetType, Assembly-CSharp",
-          "_modifierTarget": "BUFF_OWNER",
-          "_condType": "GE",
-          "_targetType": "HP",
-          "_ignoreEs": false,
-          "_useMaxRatio": false,
-          "_ratio": 1.0
-        },
-        {
-          "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+          "$type": "Torappu.Battle.Action.Nodes+FilterByBlackboardValue, Assembly-CSharp",
           "_targetType": "BUFF_OWNER",
-          "_buffKeys": [
-            "morphs_t_1[upgrade]"
-          ],
-          "isAND": true,
-          "_loadFromBlackboard": false,
-          "_checkBuffSource": false,
-          "_buffSourceType": "BUFF_SOURCE",
-          "_checkSourceHost": false
+          "_anotherBuff": true,
+          "_buffKey": "morphs_ghost_t_1[guard]",
+          "_blackboardKey": "layer_lost",
+          "_blackboardKeyFromBb": "",
+          "_valueToCompare": 1,
+          "_anotherKeyToCompare": "",
+          "_condType": "GE"
         },
         {
           "$type": "Torappu.Battle.Action.Nodes+EmitProjectileUseAbilitySelector, Assembly-CSharp",
