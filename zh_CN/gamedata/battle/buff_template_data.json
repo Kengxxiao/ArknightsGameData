@@ -82031,11 +82031,25 @@
     "eventToActions": {
       "ON_BUFF_START": [
         {
-          "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
-          "_conditionNode": {
-            "$type": "Torappu.Battle.Action.Nodes+IsCharacterOrTokenOrTrap, Assembly-CSharp",
-            "_targetType": "BUFF_OWNER"
-          },
+          "$type": "Torappu.Battle.Action.Nodes+IfConditions, Assembly-CSharp",
+          "_conditionsNode": [
+            {
+              "$type": "Torappu.Battle.Action.Nodes+IsCharacterOrTokenOrTrap, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER"
+            },
+            {
+              "$type": "Torappu.Battle.Action.Nodes+CheckContainsBuff, Assembly-CSharp",
+              "_targetType": "BUFF_OWNER",
+              "_buffKeys": [
+                "enemy_nsblon[ep_break_fire_char]"
+              ],
+              "isAND": true,
+              "_loadFromBlackboard": false,
+              "_checkBuffSource": false,
+              "_buffSourceType": "BUFF_SOURCE",
+              "_checkSourceHost": false
+            }
+          ],
           "_succeedNodes": [
             {
               "$type": "Torappu.Battle.Action.Nodes+IfElse, Assembly-CSharp",
@@ -82225,7 +82239,8 @@
               "_inherateSourceProjectileFromParentBuff": false,
               "_hookEffectKeyFromSourceProjectile": false
             }
-          ]
+          ],
+          "_isAnd": false
         }
       ]
     }
